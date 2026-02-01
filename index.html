@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoviesHunt - Premium Cinema</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <h2 class="logo">MoviesHunt</h2>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#topRated">Top Rated</a></li>
+                <li><a href="#trending">Trending</a></li>
+                <li><a href="#upcoming">Upcoming</a></li>
+                <li class="nav-search">
+                    <!-- Simple Search Input in Nav -->
+                    <input type="text" id="searchInput" placeholder="Search...">
+                    <button id="searchBtn">🔍</button>
+                </li>
+            </ul>
+            <div class="menu-icon" id="menuIcon">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="heroSection">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="heroTitle">Loading...</h1>
+            <p id="heroOverview" class="hero-overview">Please wait while we load the featured movie...</p>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-light" id="heroPlayBtn">
+                    <span>▶</span> Play
+                </button>
+                <button class="btn btn-dark" id="heroInfoBtn">
+                    <span>ℹ️</span> More Info
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORIES MARQUEE -->
+    <section class="categories-section">
+        <h2 class="section-title" style="padding-left: 20px; margin-bottom: 10px;">Popular Categories</h2>
+        <div class="marquee-container">
+            <div class="marquee-content" id="categoryMarquee">
+                <!-- Categories will be injected here by JS or static -->
+                <span class="category-tag" data-type="lang" data-value="te">Telugu</span>
+                <span class="category-tag" data-type="lang" data-value="hi">Hindi</span>
+                <span class="category-tag" data-type="lang" data-value="en">English</span>
+                <span class="category-tag" data-type="lang" data-value="ta">Tamil</span>
+                <span class="category-tag" data-type="lang" data-value="ml">Malayalam</span>
+                <span class="category-tag" data-type="lang" data-value="kn">Kannada</span>
+                <span class="category-tag" data-type="anime" data-value="anime">Anime</span>
+                <span class="category-tag" data-type="genre" data-value="10751">Kids</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+
+
+        
+        <!-- SEARCH RESULTS (Hidden by default) -->
+        <section id="searchSection" class="movie-section hidden">
+            <h2 class="section-title">Search Results</h2>
+            <div class="movie-container" id="searchContainer"></div>
+        </section>
+
+        <!-- Top 10 Movies -->
+        <section id="top10" class="movie-section">
+            <h2 class="section-title">🏆 Top 10 Movies Today</h2>
+            <div class="movie-container top10-container" id="top10Container"></div>
+        </section>
+
+        <!-- Telugu Movies -->
+        <section id="telugu2025" class="movie-section">
+            <h2 class="section-title">🎬 Latest Telugu Movies</h2>
+            <div class="movie-container" id="telugu2025Container"></div>
+        </section>
+
+        <!-- Top Rated Movies -->
+        <section id="topRated" class="movie-section">
+            <h2 class="section-title">⭐ Top Rated Movies</h2>
+            <div class="movie-container" id="topRatedContainer">
+                <!-- Movies will be injected here -->
+            </div>
+        </section> 
+
+        <!-- Trending Movies -->
+        <section id="trending" class="movie-section">
+            <h2 class="section-title">🔥 Trending Now</h2>
+            <div class="movie-container" id="trendingContainer">
+                <!-- Movies will be injected here -->
+            </div>
+        </section>
+
+
+        <section id="upcoming" class="movie-section">
+             <h2 class="section-title">🎯 Upcoming Movies</h2>
+             <div class="movie-container" id="upcomingContainer"></div>
+        </section>
+
+        <!-- Anime Series -->
+        <section id="animeSeries" class="movie-section">
+            <h2 class="section-title">🎌 Anime Series</h2>
+            <div class="movie-container" id="animeContainer"></div>
+        </section>
+
+        <!-- Sports Movies -->
+        <section id="sportsMovies" class="movie-section">
+            <h2 class="section-title">⚽ Sports Movies</h2>
+            <div class="movie-container" id="sportsContainer"></div>
+        </section>
+
+        <!-- TV Comedies -->
+        <section id="tvComedies" class="movie-section">
+            <h2 class="section-title">📺 TV Comedies</h2>
+            <div class="movie-container" id="tvComediesContainer"></div>
+        </section>
+
+        <!-- Heartfelt Movies -->
+        <section id="heartfelt" class="movie-section">
+            <h2 class="section-title">💖 Heartfelt Movies</h2>
+            <div class="movie-container" id="heartfeltContainer"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3>MoviesHunt</h3>
+            <div class="socials">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+            </div>
+            <p>&copy; 2025 MoviesHunt. All rights reserved. Made by Raju.</p>
+        </div>
+    </footer>
+
+    <!-- MOVIE MODAL -->
+    <div id="movieModal" class="movie-modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+            <div class="modal-header" id="modalHeader">
+                <!-- Backdrop image set via JS -->
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle">Movie Title</h2>
+                <div class="modal-meta">
+                    <span class="match-score" id="modalRating">98% Match</span>
+                    <span id="modalYear">2023</span>
+                    <span id="modalRuntime"></span>
+                </div>
+                <p class="modal-description" id="modalOverview">
+                    Movie overview goes here...
+                </p>
+                
+                <div class="modal-actions" id="modalActions">
+                    <!-- Buttons injected via JS -->
+                </div>
+
+                <div class="section-label">Cast</div>
+                <div class="cast-grid" id="modalCast">
+                    <!-- Cast injected via JS -->
+                </div>
+
+                <div class="section-label">More Like This</div>
+                <div class="related-grid" id="modalRelated">
+                    <!-- Related movies injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
